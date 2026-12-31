@@ -8,7 +8,7 @@ function App() {
   const [error, setError] = useState('');
 
   useEffect(() => {
-fetch(`${import.meta.env.VITE_API_URL}/api/events`)
+fetch(`${import.meta.env.BASE_URL}api/events`)
       .then((response) => {
         if (!response.ok) {
           throw new Error('Failed to fetch events');
