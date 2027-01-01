@@ -1,3 +1,4 @@
+
 name: Festora CI/CD Pipeline
 
 on:
@@ -8,6 +9,9 @@ on:
   pull_request:
     branches:
       - main
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -34,4 +38,19 @@ jobs:
           context: ./frontend
           push: false
           tags: festora-frontend:latest
-          
+
+  deploy:
+    name: Deploy to AWS EC2
+    needs: build
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+
+    steps:
+      - name: Deploy Festora
+        uses: appleboy/ssh-action@v1.2.2
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_SSH_KEY }}
+          script: |
+            bash /opt/festora/deploy/deploy-ec2.sh
