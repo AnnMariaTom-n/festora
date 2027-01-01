@@ -46,7 +46,7 @@ fetch(`${import.meta.env.BASE_URL}api/events`)
         <div className="hero-content">
 
           <p className="tagline">
-            ✦ WHERE EVERY MOMENT BECOMES A MEMORY
+            ✦ WHERE EVERY MOMENT BECOMES A MEMORY • 2027 EDITION
           </p>
 
           <h1>
